@@ -1,9 +1,9 @@
 # Requirements
 
-## Thread modeling
+## Threat modeling
 
 # Design
 
-##Principles
+## Principles
 
 ## UMLSec
