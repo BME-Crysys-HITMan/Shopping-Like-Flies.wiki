@@ -73,6 +73,7 @@ Az online áruház rendszerének szoftverbiztonsági követelményeit a követke
 
 A követelmények ismeretében meghatározhatjuk a megvalósítandó biztonsági célokat: a biztonságos adattárolást, a naplózást, a szerepkör alapú hozzáférésvédelmet, illetve a felhasználói fiókok menedzsmentjét.
 
+![threat](https://user-images.githubusercontent.com/26201759/196775913-7fe82551-b5ac-4a40-89c4-dc3b38b4750c.png)
 
 # Threat assessment
 
