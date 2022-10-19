@@ -1,16 +1,16 @@
-# A rendszer architektúrája 	 
+# A rendszer architektúrája
 
-## A rendszer struktúrája 
+## A rendszer struktúrája
 
-A rendszert három fő részre bontottuk, WebServer (webclient), BackEnd és CIFF/CAFF GeneratR. 
+A rendszert három fő részre bontottuk: WebServer (webclient), BackEnd és CIFF/CAFF GeneratR.
 
-Meetingek és beszélgetések következményében meghatároztuk, hogy az alkalmazást konténerizáltan szeretnénk kiadni, ezért az adattárak is a projekt részét képezik, bár nem terveztünk külön fejleszteni, de mivel azonos privát kapcsolat köti össze az alkalmazás további részével, így nem tekintjük külső forrásnak. 
+Meetingek és beszélgetések eredményeképpen meghatároztuk, hogy az alkalmazást konténerizáltan szeretnénk kiadni, ezért az adattárak is a projekt részét képezik, bár nem terveztünk külön fejleszteni, de mivel azonos privát kapcsolat köti össze az alkalmazás további részével, így nem tekintjük külső forrásnak.
 
-**WebServer:** Ez a rész felelős a felhasználói felület megjelenítéséért. Itt tudnak a felhasználók bejelentkezni, a könyvtárban keresni, letölteni, feltölteni és megjegyzést tenni. Kritikus logikát nem valósít meg, csak továbbítja a BackEnd alkalmazásnak. 
+**WebServer:** Ez a rész felelős a felhasználói felület megjelenítéséért. Itt tudnak a felhasználók bejelentkezni, a könyvtárban keresni, letölteni, feltölteni és megjegyzést tenni. Kritikus logikát nem valósít meg, csak továbbítja a BackEnd alkalmazásnak.
 
-**BackEnd:** Ez fogja össze a rendszer által nyújtott szolgáltatásokat. Ebben a modulban valósul meg az üzleti logika nagy része, ahogyan az 1. ábrán is látható. A modul három fő komponensből épül fel. Az „**AA Comp**” felelős a felhasználók bejelentkeztetésére és a kérések autorizálására. A „**CAFF manager component**” felel a CAFF-okon végzett CRUD műveletekért, továbbá ez a komponens menedzseli a kommenteket is. a „**User manager component**” fele a felhasználói adatok biztonságáért és bizalmasságáért. Ez a modul felelős a felhasználói adatok CRUD műveleteiért is. 
+**BackEnd:** Ez fogja össze a rendszer által nyújtott szolgáltatásokat. Ebben a modulban valósul meg az üzleti logika nagy része, ahogyan az 1. ábrán is látható. A modul három fő komponensből épül fel. Az „**AA Comp**” felelős a felhasználók bejelentkeztetéséért és a kérések autorizálásáért. A „**CAFF manager component**” felel a CAFF-okon végzett CRUD műveletekért, továbbá ez a komponens menedzseli a kommenteket is. a „**User manager component**” fele a felhasználói adatok biztonságáért és bizalmasságáért. Ez a modul felelős a felhasználói adatok CRUD műveleteiért is.
 
-**CIFF/CAFF generatR:** Ez az alkalmazás natív komponense. Itt valósul meg a CAFF fájlok feldolgozása. Ez a modul felelős továbbá generálni előnézetet egy megadott CAFF-hoz.
+**CIFF/CAFF generatR:** Ez az alkalmazás natív komponense. Itt valósul meg a CAFF fájlok feldolgozása. Ez a modul felelős továbbá előnézetet generálni egy megadott CAFF-hoz.
 
 ![image](https://user-images.githubusercontent.com/59024572/196628929-5d8d743c-81f8-47ca-b105-6b8b52602185.png)
 
@@ -27,28 +27,28 @@ A rendszer egy online áruház, amiben egyedi formátumú animált képeket lehe
 
 ## Funkcionális követelmények
 
-Mivel a renszernek többféle felhasználója (nem bejelentkezett felhasználó, bejelentkezett felhasználó, adminisztrátor) is lesz, sokféle felhasználási szcenárióra kell felkészíteni. A legfontosabb felhasználási szcenáríokat a 1. ábra foglalja össze.
+Mivel a rendszernek többféle felhasználója is lesz (nem bejelentkezett felhasználó, bejelentkezett felhasználó, adminisztrátor), sokféle felhasználási szcenárióra kell felkészíteni. A legfontosabb felhasználási szcenáriókat a 1. ábra foglalja össze.
 
-- A nem bejelentkezett felasználó számára lehetővé kell tenni a regisztrációt, belépést, és a CAFF fájlok keresését.
-- A bejelentkezett felhasználók tudniuk kell CAFF fájlokat letölteni, feltölteni, keresni és megjegyzést fűzni hozzájuk.
-- Az adminisztrátor képes CAFF fájlok törlésére, illetve a CAFF fájlokhoz tartozó adatok módosítására. Továbbá a regisztrált felhasználók törlésére.
+- A nem bejelentkezett felasználó számára lehetővé kell tenni a regisztrációt, belépést és a CAFF fájlok keresését.
+- A bejelentkezett felhasználóknak tudniuk kell CAFF fájlokat letölteni, feltölteni, keresni és megjegyzést fűzni hozzájuk.
+- Az adminisztrátor képes CAFF fájlok törlésére, illetve a CAFF fájlokhoz tartozó adatok módosítására, továbbá a regisztrált felhasználók törlésére.
 
 ![use_case_diagramm](https://user-images.githubusercontent.com/59024572/196627214-fbd1a07a-1f25-486e-96a2-b4431aa41759.png)
 
 ## Biztonsági követelmények és célok
 
-A rendszer működtetéséhez szükség lesz az egyes felhasználók autentikációs adatainak tárolására, valamint az általuk feltöltött CAFF fájlok és a hozzájuk fűzött megjegyzések perzisztens adattárolóba helyezésére. A tárolt adatok között kapcsolatokat is kell létesíteni, a felhasználókat össze kell kötni az általuk feltöltött CAFF fájlal és az általuk írt megjegyzésekkel is.
+A rendszer működtetéséhez szükség lesz az egyes felhasználók autentikációs adatainak tárolására, valamint az általuk feltöltött CAFF fájlok és a hozzájuk fűzött megjegyzések perzisztens adattárolóba helyezésére. A tárolt adatok között kapcsolatokat is kell létesíteni, a felhasználókat össze kell kötni az általuk feltöltött CAFF fájllal és az általuk írt megjegyzésekkel is.
 
-Az online áruház rendszerét, mint szoftver biztonsági követelményeit a következő kategóriákban határozzuk meg.
+Az online áruház rendszerének szoftverbiztonsági követelményeit a következő kategóriákban határozzuk meg.
 
 - Bizalmasság
-    - A felhasználók személyes adataikat csak ők maguk illetve az adminisztrátorok ismerhetik meg. Az adminisztrátorok számára biztosítani kell a megismerhetőséget, hogy meg lehessen határozni ki milyen adatot módosított vagy törölt.
+    - A felhasználók személyes adatait csak ők maguk, illetve az adminisztrátorok ismerhetik meg. Az adminisztrátorok számára biztosítani kell a megismerhetőséget, hogy meg lehessen határozni, ki milyen adatot módosított vagy törölt.
 
 - Integritás
-    
-    - Csak a bejelentkezett felhasználók  és adminisztrátorok tehetnek megjegyzéseket a CAFF fájlokhoz.
+   
+    - Csak a bejelentkezett felhasználók és adminisztrátorok tehetnek megjegyzéseket a CAFF fájlokhoz.
     - Csak a bejelentkezett felhasználók és adminisztrátorok tölthetnek fel CAFF fájlt.
-    - Csak a bejelentkezett felhasználók és adminisztrátorok tölthetnek le CAFF fájlt
+    - Csak a bejelentkezett felhasználók és adminisztrátorok tölthetnek le CAFF fájlt.
     - Csak az adminisztrátorok törölhetnek CAFF fájlokat.
     - Csak az adminisztrátorok törölhetnek megjegyzéseket.
     - Csak az adminisztrátorok törölhetnek felhasználókat.
@@ -71,7 +71,7 @@ Az online áruház rendszerét, mint szoftver biztonsági követelményeit a kö
 - Auditálás
     - A felhasználók tevékenységét naplózni kell.
 
-A követelmények ismeretében meghatározhatjuk a megvalósítandó biztonsági célokat. A biztonságos adattárolást, a naplozást, a szerepkör alapú hozzáférésvédelmet, illetve a felhasználói fiókok menedzsmentje.
+A követelmények ismeretében meghatározhatjuk a megvalósítandó biztonsági célokat: a biztonságos adattárolást, a naplózást, a szerepkör alapú hozzáférésvédelmet, illetve a felhasználói fiókok menedzsmentjét.
 
 
 # Threat assessment
@@ -80,80 +80,79 @@ A követelmények ismeretében meghatározhatjuk a megvalósítandó biztonsági
 
 A Threat, Risk, Vulnerability Analysis során háromfajta assetet különböztetünk meg:
 
-- emberi assetek (felhasználók és adminok) 
+- emberi assetek (felhasználók és adminok),
 
-- logikai assetek (adatok és információk tárolása, feldolgozása) 
+- logikai assetek (adatok és információk tárolása, feldolgozása),
 
-- fizikai assetek (hardver elemek) 
+- fizikai assetek (hardver elemek).
 
-Jelen esetben az emberi assetek az egyes felhasználó típusok, akik interakcióba lépnek a rendszerrel. Az alkalmazás kidolgozása folytán háromféle emberi assetet állapítottunk meg: egy admin jogú, egy általános jogú és egy nem bejelentkezett felhasználót.  
+Jelen esetben az emberi assetek az egyes felhasználótípusok, akik interakcióba lépnek a rendszerrel. Az alkalmazás kidolgozása folytán háromféle emberi assetet állapítottunk meg: egy admin jogút, egy általános jogút és egy nem bejelentkezett felhasználót.  
 
-A nem bejelentkezett felhasználóknak lehetőségük van regisztrálni, bejelentkezni és megtekinteni az oldal publikus anyagait. Az általános felhasználó rendelkezik hozzáféréssel a saját profiljának adataihoz, az alkalmazás publikusan elérhető anyagaihoz és lehetősége van CAFF fájlok fel és letöltésére, valamint hozzászólások rögzítésére. Végül az admin felhasználónak lehetősége van fájlok törlésére, adatok módosítására és regisztrált felhasználók törlésére. Az egyes felhasználók elkülönített szerepkörökkel rendelkeznek, hogy ezek a szerepkörök szeparáltan maradjanak egy hozzáférésvédelmi komponensre lesz szükség. 
+A nem bejelentkezett felhasználóknak lehetőségük van regisztrálni, bejelentkezni és megtekinteni az oldal publikus anyagait. Az általános felhasználó rendelkezik hozzáféréssel a saját profiljának adataihoz, az alkalmazás publikusan elérhető anyagaihoz, és lehetősége van CAFF fájlok fel- és letöltésére, valamint hozzászólások rögzítésére. Végül az admin felhasználónak lehetősége van fájlok törlésére, adatok módosítására és regisztrált felhasználók törlésére. Az egyes felhasználók elkülönített szerepkörökkel rendelkeznek; hogy ezek a szerepkörök szeparáltan maradjanak, egy hozzáférésvédelmi komponensre lesz szükség.
 
-A logikai assetek az egyes felhasználók use-caseiből adódó információk. Ide tartoznak az egyes felhasználók személyes adatai, és az egyes CAFF és CIFF fájlokat reprezentáló adatok. 
+A logikai assetek az egyes felhasználók use-caseiből adódó információk. Ide tartoznak az egyes felhasználók személyes adatai és az egyes CAFF és CIFF fájlokat reprezentáló adatok.
 
 ![image](https://user-images.githubusercontent.com/59024572/196624229-1d654e99-f676-4a48-80b4-ae6bf12567f0.png)
 
-A rendszer üzemeltetéséhez szükség lesz fizikai assetekre is. Mivel az alkalmazásnak támogatnia kell több felhasználó távoli hozzáférését szükség lesz szerverekre, amiken a szoftvereket futtatjuk, valamint a távoli hozzáférést biztosító eszközökre is. A feladat során készíteni fogunk egy webalkalmazást, amire a hallgató böngészőn keresztül fog tudni csatlakozni, ehhez szükséges lesz egy webszerver elkészítésére. 
+A rendszer üzemeltetéséhez szükség lesz fizikai assetekre is. Mivel az alkalmazásnak támogatnia kell több felhasználó távoli hozzáférését, szükség lesz szerverekre, amiken a szoftvereket futtatjuk, valamint a távoli hozzáférést biztosító eszközökre is. A feladat során készíteni fogunk egy webalkalmazást, amire a hallgató böngészőn keresztül fog tudni csatlakozni, ehhez szükség lesz egy webszerver elkészítésére.
 
 ## Támadó modell
 
-A veszélyforrások azonosításához a STRIDE keretrendszert alkalmaztuk: 
-- Megszemélyesítés (Spoofing) 
-    - A támadók az egyes felhasználók kommunikációját lehallgathatják, és megszerezhetik bejelentkezési adataikat 
-    - A támadók kód részletet küldhetnek fel, bejelentkezési adatként 
+A veszélyforrások azonosításához a STRIDE keretrendszert alkalmaztuk:
+- Megszemélyesítés (Spoofing)
+    - A támadók az egyes felhasználók kommunikációját lehallgathatják, és megszerezhetik bejelentkezési adataikat.
+    - A támadók kódrészletet küldhetnek fel, bejelentkezési adatként.
 
- - Hamisítás (Tampering) 
-    - A támadó HTML kódba ágyazott javascript szkriptet adhat meg olyan front end elemekbe, ahol szöveges adatot kérünk meg a felhasználótól 
+ - Hamisítás (Tampering)
+    - A támadó HTML-kódba ágyazott javascript szkriptet adhat meg olyan front end elemekbe, ahol szöveges adatot kérünk meg a felhasználótól.
 
- - Tevékenységek letagadása (Repudation) 
-    - A támadó kitöröl nagyobb mennyiségű szükséges adatot, vagy véletlenszerű adatokat törölnek, ezáltal adatvesztést okoznak. 
+ - Tevékenységek letagadása (Repudation)
+    - A támadó kitöröl nagyobb mennyiségű szükséges adatot, vagy véletlenszerű adatokat törölnek, ezáltal adatvesztést okoznak.
 
-- Információ Szivárgás (Information disclosure) 
-    - A támadó konzol vagy hiba üzenetet ér el az alkalmazásból, ezzel olyan privát információkhoz juthat, amik kárt okoznak a felhasználókban, vagy segítségére válhat az alkalmazásban hagyott rések kiaknázásában. 
+- Információszivárgás (Information disclosure)
+    - A támadó konzol- vagy hibaüzenetet ér el az alkalmazásból, ezzel olyan privát információkhoz juthat, amik kárt okoznak a felhasználókban, vagy segítségére válhat az alkalmazásban hagyott rések kiaknázásában.
 
- - Szolgáltatás-megtagadás (Denial Of Service) 
-    - A támadó eláraszthatja az alkalmazásunkat szimultán kérések sokaságával, aminek eredményeképpen a szerverünk túlterhelt lesz és nem lesz képes válaszolni a tényleges kérésekre. 
+ - Szolgáltatás-megtagadás (Denial Of Service)
+    - A támadó eláraszthatja az alkalmazásunkat szimultán kérések sokaságával, aminek eredményeképpen a szerverünk túlterhelt lesz, és nem lesz képes válaszolni a tényleges kérésekre.
 
-- Jogosultság szint emelése 
-    - Egy design flaw kiaknázásával a támadó növeli a jogosultsági szintjét, ezáltal olyan metódusokkal tud hozzáférni, amiket nem alkalmazhatna. Pl. Bejelentkezett felhasználó admin jogosultságot szerez.
+- Jogosultsági szint emelése
+    - Egy design flaw kiaknázásával a támadó növeli a jogosultsági szintjét, ezáltal olyan metódusokkal tud hozzáférni, amiket nem alkalmazhatna. Pl. bejelentkezett felhasználó adminjogosultságot szerez.
 
-## Szükséges biztonsági követelmények 
+## Szükséges biztonsági követelmények
 
-A korábbi abuse-case-ek figyelembe vétele után a következő biztonsági követelményeket állapítottuk meg. Fontos figyelembe venni, hogy az előző szekcióban felvetett problémákra egyértelmű megoldást nem minden esetben lehet találni, az alkalmazás elkészítésekor arra törekszünk, hogy egy közeli megoldást találjunk. 
+A korábbi abuse-case-ek figyelembevétele után a következő biztonsági követelményeket állapítottuk meg. (Fontos figyelembe venni, hogy az előző szekcióban felvetett problémákra egyértelmű megoldást nem minden esetben lehet találni, az alkalmazás elkészítésekor arra törekszünk, hogy egy közeli megoldást találjunk.)
 
-Az egyes felhasználók azonosítása érdekében szükség lesz egy autentikációs komponensre, aminek segítségével az egyes felhasználók és szerepköreik beazonosíthatóak lesznek. Mivel a csatorna, amin keresztül áramlanak az adatok a böngésző és a webszerver között nem biztonságos, fel kell készülni arra az esetre, hogy a támadó lehallgatja azt. Ezért az egyes felhasználók jelszavainak titkosítása szükséges. 
+Az egyes felhasználók azonosítása érdekében szükség lesz egy autentikációs komponensre, aminek segítségével az egyes felhasználók és szerepköreik beazonosíthatóak lesznek. Mivel a csatorna, amin keresztül áramlanak az adatok a böngésző és a webszerver között, nem biztonságos, fel kell készülni arra az esetre, hogy a támadó lehallgatja azt. Ezért az egyes felhasználók jelszavainak titkosítása szükséges.
 
-Az egyes feladatkörök szeparálhatósága érdekében szükség lesz egy autorizációs komponensre, aminek segítségével az egyes mechanizmusok csak adott szerepkörű felhasználóknak lesznek elérhetők. 
+Az egyes feladatkörök szeparálhatósága érdekében szükség lesz egy autorizációs komponensre, aminek segítségével az egyes mechanizmusok csak adott szerepkörű felhasználóknak lesznek elérhetők.
 
-Egy biztonságos hozzáállásnak mondható az, hogy ahol lehetséges a felhasználó által megadott adatokat esetleges veszélyforrásnak tekintsük. Egy jó példa abuse-case erre a kereső mezők általános mechanizmusának biztonságosabbá tétele. Amikor valamilyen szöveges kifejezésre szűrűnk az oldalon, akkor gyakran, ha nincs találat az általunk megadott szövegre, akkor az oldal kiírja a megadott kereső szavakat, hogy ellenőrizhessük, hogy azokat jól írtuk-e. Amennyiben egy HTML script tagbe, vagy egy iframe-be ágyazott kódot adott meg a támadó ebben a mezőben, akkor az adott szkript futtatásra kerül. Erre egy bevett szokás az adatok validálása mielőtt rendeltetésszerűén alkalmaznánk azokat.  
+Egy biztonságos hozzáállásnak mondható az, hogy ahol lehetséges, a felhasználó által megadott adatokat esetleges veszélyforrásnak tekintsük. Egy jó példa abuse-case erre a keresőmezők általános mechanizmusának biztonságosabbá tétele. Amikor valamilyen szöveges kifejezésre szűrűnk az oldalon, akkor gyakran, ha nincs találat az általunk megadott szövegre, akkor az oldal kiírja a megadott keresőszavakat, hogy ellenőrizhessük, hogy azokat jól írtuk-e. Amennyiben egy HTML script tagbe vagy egy iframe-be ágyazott kódot adott meg a támadó ebben a mezőben, akkor az adott szkript futtatásra kerül. Erre egy bevett szokás az adatok validálása, mielőtt rendeltetésszerűen alkalmaznánk azokat.  
 
-Az alkalmazás rendelkezni fog logger komponenssel, ezáltal ellenőrizhetjük a nem tervezett, ismeretlen eredetű módosításokat a rendszeren. 
+Az alkalmazás rendelkezni fog logger komponenssel, ezáltal ellenőrizhetjük a nem tervezett, ismeretlen eredetű módosításokat a rendszeren.
 
-A DDoS elleni támadásokkal szembeni védekezésre egy jó kezdet, ha lekorlátozzuk az adott cookie-val rendelkező felhasználó kéréseinek számát egy alacsonyabb számra, amin felül a kérés eldobásra kerül. Ennek megvalósításának a megsegítésére a modernebb webszerver csomagok rendelkeznek könyvtárakkal. 
+A DDoS elleni támadásokkal szembeni védekezésre egy jó kezdet, ha lekorlátozzuk az adott cookie-val rendelkező felhasználó kéréseinek számát egy alacsonyabb számra, amin felül a kérés eldobásra kerül. Ennek megvalósításának megsegítésére a modernebb webszervercsomagok rendelkeznek könyvtárakkal.
 
-A jogosultsági szint növelésének kivédése és az adatszivárgások elkerülése, figyelmet és biztonságos tervezést igényel, hogy a felhasználó ne találjon kiaknázható hibákat. Ez azt igényli, hogy indokolatlanul ne szolgáltassunk elhagyható adatot a komponensek közül és ne engedjük meg, hogy a hiba és konzol üzenetek visszajussanak nyers formában a felhasználóhoz. 
+A jogosultsági szint növelésének kivédése és az adatszivárgások elkerülése figyelmet és biztonságos tervezést igényel, hogy a felhasználó ne találjon kiaknázható hibákat. Ez azt igényli, hogy indokolatlanul ne szolgáltassunk elhagyható adatot a komponensek közül, és ne engedjük meg, hogy a hiba- és konzolüzenetek visszajussanak nyers formában a felhasználóhoz.
 
-# Tesztelési terv 
+# Tesztelési terv
 
-Az alkalmazás tesztelésének célja, hogy még a fejlesztés közben megállapítsuk és megtaláljuk az alkalmazásunknak azon hibáit melyek valamilyen sérülékenységet eredményeznek. Ezen felül az alkalmazás tesztelésével tudjuk biztositani, hogy minden ténykedés a követelmények között megfogalmazott módon működik. Az alkalmazásunkat mind statikus és dinamikus eszközökkel is tesztelni fogjuk. 
+Az alkalmazás tesztelésének célja, hogy még a fejlesztés közben megállapítsuk és megtaláljuk az alkalmazásunknak azon hibáit, melyek valamilyen sérülékenységet eredményeznek. Ezen felül az alkalmazás tesztelésével tudjuk biztositani, hogy minden ténykedés a követelmények között megfogalmazott módon működik. Az alkalmazásunkat mind statikus, mind dinamikus eszközökkel is tesztelni fogjuk.
 
-## Statikus analízis 
+## Statikus analízis
 
-Az alkalmazásunk kód bázisán a fejlesztés során code review-t fogunk alkalmazni manuális és automatizált módon. Ezeknek a módszereknek célja, hogy már a fejlesztés közben kiszúrjuk a hibákat és biztonsági kockázatokat okozó kódrészeket. 
+Az alkalmazásunk kódbázisán a fejlesztés során code review-t fogunk alkalmazni, manuális és automatizált módon. Ezeknek a módszereknek célja, hogy már a fejlesztés közben kiszúrjuk a hibákat és biztonsági kockázatokat okozó kódrészeket.
 
- - **Manuális code review:** Mielőtt a githubon egy pull request lezárásra kerülne, minden csapattagnak végig kell nézni a pull request-et és ha mindenki mindent rendeben talált a változtatásokban, akkor kerülhet a pull request lezárásra. 
+ - **Manuális code review:** Mielőtt a githubon egy pull request lezárásra kerülne, minden csapattagnak végig kell nézni a pull request-et, és ha mindenki mindent rendeben talált a változtatásokban, akkor kerülhet a pull request lezárásra.
 
- - **Automatikus code review:** Automatikus analízis toolként a **Sonar**-t fogjuk használni. Az ilyen tesztelési módszernek a célja, hogy kódolás közben meg tudjuk találni és megoldani az esetleges bugokat és biztonsági problémákat okozó kód részleteket. 
+ - **Automatikus code review:** Automatikus analízis toolként a **Sonar**-t fogjuk használni. Az ilyen tesztelési módszernek a célja, hogy kódolás közben meg tudjuk találni és megoldani az esetleges bugokat és biztonsági problémákat okozó kódrészleteket.
 
 ## Dinamikus analízis
 
 Dinamikus analízis elvégzésének a célja, hogy a már működőképes komponenseket futtatás közben teszteljük, meggyőződjünk helyes működésükről.  
 
-A különböző komponensesek tesztelése: 
- - **Natív komponens:** A C++ nyelven íródott feldolgozó komponensünkön a fuzzing technikát fogjuk alkalmazni az afl eszköz segítségével. Ezen tesztelés célja, hogy minél több random inputtal tudjuk a komponens tesztelni ez által kiszűrve az esetleges hibákat. Ebben a komponensbe előforduló legfőbb hibák memória használattal kapcsolatosak, hiszen ha valamilyen mámorival kapcsolatos sérülékenység keletkezik, az alkalmazásunkban azt a támadok, könnyedén kihasználhatják ezért ezen hibák kiszűrése a legfontosabb.
- - **Szerver oldali komponens:** A szerveroldali komponense helyes működését unit tesztekkel és integrációs tesztekkel fogjuk ellenőrizni. A unit és integrációs teszteknek a fő célja, hogy ellenőrizzük, hogy a funkcionális és biztonsági követelményeknek megfelel-e a szerveroldali komponensünk. 
- - **Web kliens:** A webes kliens működését unit tesztekkel fogjuk ellenőrizni. A unit teszteknek a fő célja, hogy ellenőrizzük, hogy a funkcionális és biztonsági követelményeknek megfelel-e a webes kliensünk. 
+A különböző komponensesek tesztelése:
+ - **Natív komponens:** A C++ nyelven íródott feldolgozó komponensünkön a fuzzing technikát fogjuk alkalmazni, az afl eszköz segítségével. Ezen tesztelés célja, hogy minél több random inputtal tudjuk a komponenst tesztelni, ezáltal kiszűrve az esetleges hibákat. Ebben a komponensben előforduló legfőbb hibák memóriahasználattal kapcsolatosak, hiszen ha valamilyen memóriával kapcsolatos sérülékenység keletkezik az alkalmazásunkban, azt a támadók könnyedén kihasználhatják, ezért ezen hibák kiszűrése a legfontosabb.
+ - **Szerver oldali komponens:** A szerveroldali komponens helyes működését unit tesztekkel és integrációs tesztekkel fogjuk ellenőrizni. A unit és integrációs teszteknek a fő célja, hogy ellenőrizzük, hogy a funkcionális és biztonsági követelményeknek megfelel-e a szerveroldali komponensünk.
+ - **Web kliens:** A webes kliens működését unit tesztekkel fogjuk ellenőrizni. A unit teszteknek a fő célja, hogy ellenőrizzük, hogy a funkcionális és biztonsági követelményeknek megfelel-e a webes kliensünk.
 
-Az előbb említett teszt módszereken felül a már működő alkalmazásunkat manuális tesztelésnek fogjuk alá vetni, különösen figyelve arra, hogy a biztonsági követelmények és célok részben megfogalmazott kikötéseknek az alkalmazás megfeleljen. 
-
+Az előbb említett tesztmódszereken felül a már működő alkalmazásunkat manuális tesztelésnek fogjuk alávetni, különösen figyelve arra, hogy a biztonsági követelmények és célok részben megfogalmazott kikötéseknek az alkalmazás megfeleljen.
