@@ -20,6 +20,10 @@ Az AFL által generált hibaesetek megtalálhatók az [`alf/error_cases`](https:
 
 A Unit teszteléshez a Google Gtest unit testing framework-ét használtuk.
 
+Minden teszt megtalálható a [`test`](https://github.com/BME-Crysys-HITMan/ShoppingLikeFiles-NativeComponent/tree/main/test) mappában.
+
+Ezek a tesztek a CI csővezetkéen is futtatásra kerülnek, de akár egyesével is lehet őket futtatni.
+
 # Manuális tesztek
 
 A manuális tesztek célja hogy az elkészült alkalmazásunkat futtatva a működő rendszer helyes működését ellenőrizük.
