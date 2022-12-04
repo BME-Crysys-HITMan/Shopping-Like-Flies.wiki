@@ -1,4 +1,4 @@
-## Natív komponens tesztelése
+# Natív komponens tesztelése
 
 Statikus analízishez sonarCloudot használtunk, amit a CI csővezetékbe csatoltunk be.
 
