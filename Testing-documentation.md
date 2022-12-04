@@ -129,3 +129,14 @@ Teszt végrehajtás: A felületen található gombokra kattintunk, ha az adott f
 | Admin jog beállítása | Az adott felhasználónál az admin jog beállítása gombra kattintva az adott felhasználó admin jogot kap | A gombot megnyomva admin jogot kapott a választott felhasználó | :heavy_check_mark: |
 | Caff törlése | Adott caffnál a tölrés gombra kattintva a rendszerből törlésre kerül a fájl | A gombot megnyomva törlésre került a választott caff | :x: |
 | Caff szerkesztése | A szerkesztés gombra kattintva az adott caff-t szerkesztő dialógus jelenik. A dialógusban a mentésre kattintva a változtatások érvényre jutnak | A dialógus megjelent a választott caff adataival és mentés után a változtatások mentésre kerültek | :x: |
+
+## Kliens unit tesztelése
+
+Teszt terv: Az alkalmazás kliensét az angular keretrendszerébe épített unittest eszközök segítségével teszteltük.
+
+![Kliens-unit-teszt](https://user-images.githubusercontent.com/59024572/205519060-71e6f75d-c832-4cfa-badd-3c21360dd6cd.png)
+
+## Domain Services tesztelése
+
+A Domain Serviceshez készültek Unit tesztek és integration tesztek is.
+Statikus teszteléshez SonarCloudot használtunk.
