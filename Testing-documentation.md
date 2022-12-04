@@ -78,8 +78,8 @@ Ezen tesztek célja, hogy az oldalon lévő menük illetve linkek helyes működ
 | Teszt | Elvárt eredmény | Eredmény | Siker/Hiba |
 | ---- | ----- | ----------- | --- | 
 | Fájl csatolás | A csatolás gombot megnyomva előkerül a file explorer és innét tudunk csatolni egy fájl aminek a neve megjelenik a dialógusban  | A file explorer megjelent és a fájl csatolásra is került | :heavy_check_mark: |
-| Helyes Fájl feltöltés | Helyes fájl esetén a fájl feltöltésre kerül  | A választott fájl feltöltésre került | :heavy_check_mark: |
-| Helytelen Fájl feltöltés | Helytelen fájl esetén a fájl nem kerül feltöltésre | A választott fájl nem került feltöltésre | :heavy_check_mark: |
+| Helyes Fájl feltöltés | Helyes fájl esetén a fájl feltöltésre kerül  | A választott fájl feltöltésre került | :x: |
+| Helytelen Fájl feltöltés | Helytelen fájl esetén a fájl nem kerül feltöltésre | A választott fájl nem került feltöltésre | :x: |
 
 ## Caff lista szűrése(keresés) tesztelése
 
@@ -127,5 +127,5 @@ Teszt végrehajtás: A felületen található gombokra kattintunk, ha az adott f
 | Admin felület megjelenés | A felületen megjelenik a felhasználók listája és egy másik tab-on keresztül elérhető a caffok listája | A felületen megjelent a felhasználók listája és elérhető a caffok listája | :heavy_check_mark: |
 | Felhasználó törlése | Az adott felhasználónál a tölrés gombra kattintva a rendszerből törlésre kerül az adott felhasználó | A gombot megnyomva törlésre került a választott felhasználó | :heavy_check_mark: |
 | Admin jog beállítása | Az adott felhasználónál az admin jog beállítása gombra kattintva az adott felhasználó admin jogot kap | A gombot megnyomva admin jogot kapott a választott felhasználó | :heavy_check_mark: |
-| Caff törlése | Adott caffnál a tölrés gombra kattintva a rendszerből törlésre kerül a fájl | A gombot megnyomva törlésre került a választott caff | :heavy_check_mark: |
-| Caff szerkesztése | A szerkesztés gombra kattintva az adott caff-t szerkesztő dialógus jelenik. A dialógusban a mentésre kattintva a változtatások érvényre jutnak | A dialógus megjelent a választott caff adataival és mentés után a változtatások mentésre kerültek | :heavy_check_mark: |
+| Caff törlése | Adott caffnál a tölrés gombra kattintva a rendszerből törlésre kerül a fájl | A gombot megnyomva törlésre került a választott caff | :x: |
+| Caff szerkesztése | A szerkesztés gombra kattintva az adott caff-t szerkesztő dialógus jelenik. A dialógusban a mentésre kattintva a változtatások érvényre jutnak | A dialógus megjelent a választott caff adataival és mentés után a változtatások mentésre kerültek | :x: |
